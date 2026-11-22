@@ -1,0 +1,35 @@
+why should I learn React?
+=> hype , job , trend , build UI , make easy to manage and build complete front-end.
+
+why react was created?
+=> to tackle a problem called phantom message problem or simple say that Ghost message problem. It is used to solve inconsistency in UI. It also solve syncing problem b/w DOM and State.
+
+A phantom message on Facebook or Messenger happens when you get a notification badge or alert for a message, but nothing new shows up in your inbox. It is usually caused by filtered folders, deleted messages, or app sync bugs...
+
+State -> JavaScript  
+UI -> DOM
+
+
+React is a library.
+
+
+React --------------> 1. react-dom (when we work on web)
+      --------------> 2. react-native (when we work on mobile applications)
+
+
+npm --> node package manager
+npx --> node package executer
+
+
+Vite -->   Shortcuts
+  press r + enter to restart the server
+  press u + enter to show server url
+  press o + enter to open in browser
+  press c + enter to clear console
+  press q + enter to quit
+
+
+  manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. 
+
+      <> ==> we call it fragment
