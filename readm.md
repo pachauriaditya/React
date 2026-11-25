@@ -33,3 +33,21 @@ Vite -->   Shortcuts
       user's mobile device or desktop. 
 
       <> ==> we call it fragment
+
+~ StrictMode is a built-in React development tool that highlights potential bugs and unsafe practices in an      
+  application.
+
+~ any jsx which is responsible for generating UI is called as component. here , main.jsx is not a component cuz it 
+  doesn't give any return function... Components are reusable...
+
+~ Wherever you find a HTML type syntaxes or code in any file of react except index.html, we should not called it html
+  we called it as JSX...
+
+~ <Practice> Any Text </Practice>  => the text written b/w the initialization of the component, the text will not 
+  appear on the website / console...
+
+~ props : any parameter passed to a component. Props can be passed as an attribute in component.
+
+~ B/w return and render function we write JavaScript code which is used to build the UI... and inside return function we write jsx...
+
+JavaScript --> JSX => we use () and similarly JSX -> JavaScript => we use ()...
