@@ -50,4 +50,18 @@ Vite -->   Shortcuts
 
 ~ B/w return and render function we write JavaScript code which is used to build the UI... and inside return function we write jsx...
 
-JavaScript --> JSX => we use () and similarly JSX -> JavaScript => we use ()...
+JavaScript --> JSX => we use {} and similarly JSX -> JavaScript => we use ()...
+
+It is uni-directional which means that the data is passed from parent to child here the parent is App.jsx and child is Practice.jsx...
+
+A state is a place where all the data of an app or web site lives or placed...
+
+
+
+Normal JavaScript -->	// comment
+Multiline JavaScript	-->  /* comment */
+Inside JSX --> 	{/* comment */}
+
+we can directly import jsx -->
+ import { jsx as _jsx} from "react/jsx-runtime.js"
+ 
