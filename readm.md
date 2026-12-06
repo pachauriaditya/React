@@ -727,6 +727,56 @@ React uses the concept of the **Virtual DOM** to efficiently update the UI.
 
 **Key Takeaway:** React uses reconciliation to efficiently update the UI by identifying changes between renders, rather than reloading the entire page.
 
+
+## React Fiber Architecture
+
+React Fiber is a reimplementation of React's core reconciliation algorithm, introduced in React 16 to improve rendering performance and UI responsiveness.
+
+### 1. Key Features of React Fiber
+
+- **Incremental Rendering:** Divides rendering work into smaller chunks instead of completing everything at once.
+- **Scheduling:** Determines when rendering work should be performed.
+- **Prioritization:** Assigns different priorities to different updates.
+- **Pause and Resume:** Allows React to pause and resume interruptible rendering work.
+- **Abort and Reuse:** Allows React to discard outdated work or reuse previously completed work when possible.
+
+Fiber helps improve responsiveness during animations, gestures, user interactions and complex UI updates.
+
+### 2. What is an Update?
+
+An update is a change in the data used to render a React application, usually caused by a change in state or props.
+
+An update can trigger a re-render of the component.
+
+### 3. Reconciliation
+
+Reconciliation is the algorithm React uses to compare the previous UI tree with the new UI tree and determine which parts need to be changed.
+
+- React generates an in-memory representation of the UI.
+- When an update occurs, React calculates a new UI representation.
+- React compares the previous and new trees.
+- Necessary changes are applied to the actual DOM.
+
+### 4. Diffing Algorithm
+
+Diffing is the process of identifying differences between the previous and new UI trees.
+
+React follows two important rules:
+
+- **Different element types:** React replaces the corresponding old subtree with a new one.
+- **Keys:** React uses keys to identify and track elements in a list efficiently. Keys should be stable, predictable and unique among siblings.
+
+### 5. Declarative Approach
+
+React follows a declarative programming approach.
+
+Developers describe what the UI should look like based on the current state, and React determines how to update the actual DOM.
+
+**Key Takeaway:** Virtual DOM represents the UI, reconciliation identifies the required changes, and React Fiber manages rendering work efficiently.
+
+**Reference:** [React Fiber Architecture — Andrew Clark](https://github.com/acdlite/react-fiber-architecture)
+
+
 ---
 
 
