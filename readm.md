@@ -895,3 +895,122 @@ card.jsx (Child Component)
 - Destructuring makes accessing props easier.
 
 ---
+
+
+## ⭐ Important React Interview Question — State Batching & Functional State Updates
+
+> [!IMPORTANT]
+> What happens when we call `setCounter(counter + 1)` multiple times inside the same function? Why does the counter increase only by 1?
+
+### 1. State Batching in React
+
+Batching is a feature of React that groups multiple state updates together to avoid unnecessary re-renders and improve performance.
+
+```jsx
+const [counter, setCounter] = useState(5);
+
+const addValue = () => {
+    setCounter(counter + 1);
+    setCounter(counter + 1);
+    setCounter(counter + 1);
+    setCounter(counter + 1);
+};
+```
+
+**Expected Output:** 9  
+**Actual Output:** 6
+
+#### Why does this happen?
+
+- React does not immediately update the state variable inside the running function.
+- React queues the state updates and processes them after the event handler finishes.
+- All four statements use the same counter value, which is `5`.
+
+```jsx
+setCounter(5 + 1); // 6
+setCounter(5 + 1); // 6
+setCounter(5 + 1); // 6
+setCounter(5 + 1); // 6
+```
+
+Since all four statements request the same value, the final counter value becomes `6`.
+
+---
+
+### 2. Functional State Update (Callback Function)
+
+> [!IMPORTANT]
+> How can we update the counter multiple times using its previous state?
+
+To solve this problem, we pass a callback function (also called an updater function) inside `setCounter()`.
+
+#### Syntax
+
+```jsx
+setCounter((prevCounter) => {
+    return prevCounter + 1;
+});
+```
+
+We can also write it in a shorter form:
+
+```jsx
+setCounter(prevCounter => prevCounter + 1);
+```
+
+Both syntaxes work exactly the same way.
+
+#### Example
+
+```jsx
+const [counter, setCounter] = useState(5);
+
+const addValue = () => {
+    setCounter(prevCounter => prevCounter + 1);
+    setCounter(prevCounter => prevCounter + 1);
+    setCounter(prevCounter => prevCounter + 1);
+    setCounter(prevCounter => prevCounter + 1);
+};
+```
+
+**Output: 9**
+
+#### How does it work internally?
+
+React stores these updater functions in a queue and processes them one by one. Each function receives the result of the previous update.
+
+```text
+Initial State : 5
+
+First Update  : 5 + 1 = 6
+Second Update : 6 + 1 = 7
+Third Update  : 7 + 1 = 8
+Fourth Update : 8 + 1 = 9
+
+Final State   : 9
+```
+
+#### Important Points
+
+- React automatically provides the previous pending state to the callback function.
+- `prevCounter` is not a reserved keyword. We can use any variable name.
+- If we use curly braces `{}`, we must explicitly return the updated value.
+- React still uses batching, even when we use callback functions.
+
+---
+
+### 3. Normal State Update vs Functional State Update
+
+| Normal State Update | Functional State Update |
+|---|---|
+| `setCounter(counter + 1)` | `setCounter(prev => prev + 1)` |
+| Uses the current render's state | Uses the previous pending state |
+| Uses the same value in every call | Uses the result of the previous update |
+| Output: 6 | Output: 9 |
+| Supports batching | Supports batching |
+
+> [!NOTE]
+> Batching does not mean that React ignores other state updates. It means that React groups multiple updates together before re-rendering the component.
+
+> [!TIP]
+> **Interview Key Takeaway:** Whenever the new state depends on the previous state, prefer using a functional state update to get the correct result.
