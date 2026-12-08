@@ -1,30 +1,29 @@
+
 # React.js Learning Journey
 
+A collection of React.js concepts, practical examples, and learning notes.
+
+---
+
+## Table of Contents
+
+1. [Introduction to React](#1-introduction-to-react)
+2. [React Development Environment](#2-react-development-environment)
+3. [JSX](#3-jsx-javascript-xml)
+4. [React Components](#4-react-components)
+5. [React StrictMode](#5-react-strictmode)
+6. [React Element Creation](#6-react-element-creation)
+7. [React Rendering and createRoot](#7-react-rendering-and-createroot)
+8. [Custom Rendering](#8-custom-rendering)
+9. [State Management and useState](#9-state-management-and-usestate)
+10. [State Updates and Re-rendering](#10-state-updates-and-re-rendering)
+11. [Virtual DOM and Reconciliation](#11-virtual-dom-and-reconciliation)
+12. [React Fiber Architecture](#12-react-fiber-architecture)
+13. [Props in React](#13-props-in-react)
+
+---
+
 ## 1. Introduction to React
-
-### Why Should We Learn React?
-
-- Industry demand and job opportunities.
-- Building interactive user interfaces (UI).
-- Making frontend development easier to manage.
-- Creating reusable components.
-- Managing complex UI and application state efficiently.
-- Building complete frontend applications.
-
-### Why Was React Created?
-
-React was developed by Facebook to solve problems related to UI consistency and managing complex user interfaces.
-
-One example is the **Phantom Message (Ghost Message) Problem**.
-
-A phantom message occurs when a notification badge or alert shows a new message, but nothing new appears in the inbox. This can happen due to synchronization issues.
-
-React helps maintain synchronization between application state and UI.
-
-- State → JavaScript
-- UI → DOM
-
-**Note:** React was not created solely to solve the phantom message problem. Its broader purpose is to make building and maintaining complex, interactive user interfaces easier.
 
 ### What is React?
 
@@ -32,12 +31,34 @@ React helps maintain synchronization between application state and UI.
 - It follows a component-based architecture.
 - Components are reusable and help manage UI efficiently.
 
+### Why Should We Learn React?
+
+- Industry demand and job opportunities.
+- Building interactive user interfaces.
+- Creating reusable components.
+- Managing complex UI and application state.
+- Making frontend development easier to manage.
+
+### Why Was React Created?
+
+React was developed by Facebook to solve problems related to UI consistency and managing complex user interfaces.
+
+One example is the **Phantom Message (Ghost Message) Problem**.
+
+A phantom message occurs when a notification shows a new message, but nothing new appears in the inbox due to synchronization issues.
+
+React helps maintain synchronization between application state and UI.
+
+- State → JavaScript
+- UI → DOM
+
+> React was not created solely to solve the phantom message problem. Its broader purpose is to simplify the development of complex and interactive user interfaces.
+
 ### React Ecosystem
 
-React
 - `react` → Core React library.
-- `react-dom` → Used when working with web applications.
-- `react-native` → Used when building native mobile applications.
+- `react-dom` → Used for web applications.
+- `react-native` → Used for native mobile applications.
 
 ---
 
@@ -45,7 +66,7 @@ React
 
 ### npm and npx
 
-- **npm (Node Package Manager):** Used to install and manage packages in a JavaScript project.
+- **npm (Node Package Manager):** Used to install and manage JavaScript packages.
 - **npx (Node Package Executor):** Used to execute packages without manually installing them globally.
 
 ### Vite
@@ -55,7 +76,7 @@ Vite is a frontend build tool used to create and run modern frontend application
 ### Vite Terminal Shortcuts
 
 | Shortcut | Action |
-|---|---|
+|----------|--------|
 | `r + Enter` | Restart server |
 | `u + Enter` | Show server URL |
 | `o + Enter` | Open in browser |
@@ -67,13 +88,14 @@ Vite is a frontend build tool used to create and run modern frontend application
 `manifest.json` provides metadata about a web application.
 
 It contains information such as:
+
 - Application name
 - Short name
 - Icons
 - Theme color
 - Display mode
 
-It is commonly used to configure Progressive Web Apps (PWAs) when users install them on mobile devices or desktops.
+It is commonly used to configure Progressive Web Apps (PWAs).
 
 ---
 
@@ -84,10 +106,8 @@ It is commonly used to configure Progressive Web Apps (PWAs) when users install 
 JSX is a syntax extension for JavaScript that allows us to write HTML-like code inside JavaScript.
 
 - JSX is not HTML.
-- JSX makes UI code easier to write and understand.
-- JSX is transformed into JavaScript by a compiler such as Babel or the JSX transform used by Vite.
-
-Example:
+- It makes UI code easier to write and understand.
+- JSX is transformed into JavaScript by a compiler.
 
 ```jsx
 function App() {
@@ -99,37 +119,31 @@ function App() {
 
 ### JSX Transformation
 
-When we write JSX, it is transformed into JavaScript instructions that React can use to create elements.
-
-Conceptually:
+JSX is transformed into JavaScript instructions that React can use to create elements.
 
 ```jsx
 <h1>Custom App</h1>
 ```
 
-Is transformed into something similar to:
+Conceptually, it is transformed into:
 
 ```javascript
-React.createElement('h1', null, 'Custom App');
+React.createElement('h1', null, 'Custom App')
 ```
 
-**Note:** Modern React projects generally use the automatic JSX runtime, so the actual transformed code usually uses `jsx()` or `jsxs()` from `react/jsx-runtime`.
+Modern React projects generally use the automatic JSX runtime, which uses `jsx()` or `jsxs()`.
 
-### JSX Runtime Import
-
-JSX can be transformed using React's JSX runtime.
+### JSX Runtime
 
 ```javascript
 import { jsx as _jsx } from 'react/jsx-runtime'
 ```
 
-Modern React projects generally use the automatic JSX transform, so we usually don't need to write this import manually.
+Modern React projects automatically handle this import, so we usually do not need to write it manually.
 
 ### JavaScript Inside JSX
 
-JavaScript code can be written inside JSX using curly braces `{}`.
-
-Example:
+JavaScript expressions can be written inside JSX using curly braces `{}`.
 
 ```jsx
 const name = "Aditya"
@@ -139,11 +153,9 @@ function App() {
 }
 ```
 
-- JavaScript → JSX: Use `{}` to embed JavaScript expressions inside JSX.
-- JSX → JavaScript: JSX is transformed into JavaScript by the JSX compiler.
-- Parentheses `()` are commonly used to group multiline JSX returned from a component.
-
-**Important:** JSX curly braces allow JavaScript expressions, not statements such as `if` or `for` directly.
+- JavaScript inside JSX → Use `{}`.
+- Multiline JSX → Commonly grouped using `()`.
+- JSX supports expressions, not statements such as `if` or `for` directly.
 
 ### Comments in React
 
@@ -153,24 +165,29 @@ function App() {
 // Single-line comment
 
 /*
-Multiline
-comment
+    Multiline comment
 */
 ```
 
-**Inside JSX:**
+**Comments inside JSX:**
 
 ```jsx
 {/* This is a JSX comment */}
 ```
 
+### className in JSX
+
+JSX uses `className` instead of the HTML `class` attribute.
+
+```jsx
+<h1 className="heading">Hello React</h1>
+```
+
 ### React Fragments
 
-`<> </>` is called a **Fragment**.
+`<> </>` is called a React Fragment.
 
 It allows us to group multiple JSX elements without adding an extra DOM element.
-
-Example:
 
 ```jsx
 function App() {
@@ -191,8 +208,6 @@ function App() {
 
 A component is a reusable piece of UI in React.
 
-Example:
-
 ```jsx
 function Practice() {
     return <h1>Hello React</h1>
@@ -201,14 +216,15 @@ function Practice() {
 export default Practice
 ```
 
-**Important:**
+**Important Points:**
+
 - Components are reusable.
 - Component names should start with an uppercase letter.
 - `main.jsx` is generally the entry point of a React application, not necessarily a component.
 
 ### Children in React
 
-When we write:
+Content written between the opening and closing component tags is passed as the `children` prop.
 
 ```jsx
 <Practice>
@@ -216,9 +232,7 @@ When we write:
 </Practice>
 ```
 
-The text between the opening and closing component tags is passed as the `children` prop.
-
-Example:
+Accessing children:
 
 ```jsx
 function Practice({ children }) {
@@ -226,53 +240,29 @@ function Practice({ children }) {
 }
 ```
 
-The text will appear in the UI because we are rendering `children`.
-
-### Props (Properties)
-
-Props are used to pass data from one component to another.
-
-Example:
-
-```jsx
-function Practice(props) {
-    return <h1>Hello {props.name}</h1>
-}
-
-function App() {
-    return <Practice name="Aditya" />
-}
-```
-
-**Important:**
-- Props are passed as attributes.
-- Props are read-only.
-- Data generally flows from parent to child.
+The text appears in the UI because we are rendering the `children` prop.
 
 ### Unidirectional Data Flow
 
-React follows a unidirectional data flow.
+React follows one-way data flow, where data generally flows from parent components to child components through props.
 
-This means data generally flows from parent components to child components through props.
-
-Example:
-
-`App.jsx` (Parent) → `Practice.jsx` (Child)
+```text
+App.jsx (Parent)
+       |
+       v
+Practice.jsx (Child)
+```
 
 ---
 
-## 5. React Built-in Tools
-
-### StrictMode
+## 5. React StrictMode
 
 `StrictMode` is a built-in React development tool that helps identify potential problems in an application.
 
 - Highlights unsafe practices.
 - Helps detect unexpected side effects.
 - Provides additional development checks.
-- Does not render an extra DOM element.
-
-Example:
+- Does not create an extra DOM element.
 
 ```jsx
 import { StrictMode } from 'react'
@@ -310,7 +300,7 @@ const element = React.createElement(
 
 ### React.createElement()
 
-`React.createElement()` is used to create a React element without writing JSX.
+It is used to create React elements without writing JSX.
 
 **Syntax:**
 
@@ -322,13 +312,11 @@ React.createElement(
 )
 ```
 
-It accepts three arguments:
-
-- `type` → Defines the element type (a, div, h1, button, etc.).
+- `type` → Defines the element type.
 - `props` → Contains properties and attributes.
 - `children` → Contains the content inside the element.
 
-Example:
+**Example:**
 
 ```javascript
 import React from 'react'
@@ -345,9 +333,7 @@ const reactElement = React.createElement(
 
 ### Evaluated Expressions in JSX
 
-We can use JavaScript expressions inside JSX using curly braces `{}`.
-
-Example:
+JavaScript expressions can be evaluated inside JSX using `{}`.
 
 ```jsx
 const anotherUser = "Dark Knight"
@@ -359,7 +345,7 @@ function App() {
 }
 ```
 
-Output:
+**Output:**
 
 ```text
 Hello Dark Knight
@@ -367,9 +353,7 @@ Hello Dark Knight
 
 ### Multiple Children in React.createElement()
 
-React.createElement() can accept multiple children as additional arguments.
-
-Example:
+`React.createElement()` can accept multiple children as additional arguments.
 
 ```javascript
 const anotherUser = "Dark Knight"
@@ -389,13 +373,11 @@ Both strings will be rendered as children of the anchor element.
 
 ---
 
-## 7. React Rendering and createRoot()
+## 7. React Rendering and createRoot
 
 ### What is createRoot()?
 
 `createRoot()` creates a React root for displaying a React application inside a DOM element.
-
-Example:
 
 ```jsx
 import { createRoot } from 'react-dom/client'
@@ -408,17 +390,18 @@ createRoot(document.getElementById('root')).render(
 
 - `document.getElementById('root')` → Selects the root DOM element.
 - `createRoot()` → Creates a React root.
-- `.render()` → Renders the React element into that root.
+- `.render()` → Renders the React element into the root.
 
-### JSX and React.createElement() in Rendering
+### Rendering JSX and React.createElement()
 
-React can render elements created using JSX as well as `React.createElement()`.
-
-Example:
+React can render elements created using either JSX or `React.createElement()`.
 
 ```jsx
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+
 const anotherElement = (
-    <a href="https://www.google.com" target="_blank">
+    <a href="https://google.com" target="_blank">
         Click me to visit Google
     </a>
 )
@@ -440,120 +423,93 @@ createRoot(document.getElementById('root')).render(
 )
 ```
 
-**Key Takeaway:** JSX provides a readable way to describe UI, while React.createElement() provides a JavaScript API for creating React elements. Both produce React elements that React can render.
+> JSX provides a readable way to describe UI, while React.createElement() provides a JavaScript API for creating React elements.
 
 ---
 
-## 8. Understanding Custom Rendering
+## 8. Custom Rendering
 
 ### What is Custom Rendering?
 
-Custom rendering means creating our own function to convert a JavaScript object into an actual DOM element and display it inside a container.
+Custom rendering means creating our own function to convert a JavaScript object into an actual DOM element.
 
-React internally handles rendering, but here we are implementing a basic rendering mechanism using JavaScript DOM methods.
-
-### React Element Structure
-
-A React-like element can be represented as a JavaScript object containing three main properties:
+### React-like Element Structure
 
 ```javascript
 const reactElement = {
     type: 'a',
     props: {
         href: 'https://www.google.com',
-        target: '_blank',
+        target: '_blank'
     },
     children: 'Click me to visit Google'
 }
 ```
 
-- `type` → Defines which HTML element should be created.
-- `props` → Contains attributes and other properties.
-- `children` → Contains the content inside the element.
+- `type` → Defines the HTML element.
+- `props` → Contains element attributes.
+- `children` → Contains element content.
 
-### document.createElement()
+### DOM Methods Used
 
-Used to create a new DOM element dynamically.
+| Method | Purpose |
+|--------|---------|
+| `document.createElement()` | Creates a DOM element |
+| `innerHTML` | Sets HTML content |
+| `textContent` | Sets plain text content |
+| `setAttribute()` | Sets element attributes |
+| `appendChild()` | Inserts an element into its parent |
+| `document.querySelector()` | Selects an element using a CSS selector |
 
-```javascript
-const domElement = document.createElement(reactElement.type)
-```
-
-### innerHTML
-
-Used to set the HTML content inside a DOM element.
-
-```javascript
-domElement.innerHTML = reactElement.children
-```
-
-**Note:** For plain text, `textContent` is generally safer than `innerHTML` because it doesn't interpret the content as HTML.
-
-### setAttribute()
-
-Used to set attributes of a DOM element.
+### Custom Renderer Implementation
 
 ```javascript
-domElement.setAttribute('href', 'https://www.google.com')
-```
+function customRender(reactElement, container) {
 
-In our custom renderer, we use a `for...in` loop to iterate over all properties.
-
-```javascript
-for (const prop in reactElement.props) {
-    if (prop === 'children') continue
-
-    domElement.setAttribute(
-        prop,
-        reactElement.props[prop]
+    const domElement = document.createElement(
+        reactElement.type
     )
+
+    domElement.textContent = reactElement.children
+
+    for (const prop in reactElement.props) {
+
+        if (prop === 'children') continue
+
+        domElement.setAttribute(
+            prop,
+            reactElement.props[prop]
+        )
+    }
+
+    container.appendChild(domElement)
 }
-```
 
-- `for...in` → Iterates over object properties.
-- `prop` → Represents the current property name.
-- `setAttribute()` → Sets the corresponding DOM attribute.
-- `continue` → Skips the current iteration.
-
-### appendChild()
-
-Used to attach a newly created DOM element to an existing parent element.
-
-```javascript
-container.appendChild(domElement)
-```
-
-### document.querySelector()
-
-Used to select an HTML element using a CSS selector.
-
-```javascript
 const mainContainer = document.querySelector('#root')
-```
 
-Here, `#root` selects the element having the ID `root` in `index.html`.
+customRender(reactElement, mainContainer)
+```
 
 ### Custom Renderer Flow
 
-1. `customRender()` receives a React-like element object and a container.
-2. `document.createElement()` creates the DOM element.
-3. `innerHTML` sets its content.
-4. A `for...in` loop iterates over the props.
-5. `setAttribute()` applies the attributes.
-6. `appendChild()` inserts the element into the container.
+1. Receive the React-like element and container.
+2. Create a DOM element using `createElement()`.
+3. Set the content using `textContent`.
+4. Iterate over the props using a `for...in` loop.
+5. Apply attributes using `setAttribute()`.
+6. Insert the element using `appendChild()`.
 
 ### Important Limitations
 
-This is a basic custom renderer, not the actual React rendering algorithm.
-
-- `setAttribute()` does not correctly handle event handlers such as `onClick` when passed as JavaScript functions.
-- `innerHTML` can introduce security risks when used with untrusted content.
-- This implementation handles simple elements and text children, not nested component trees.
-- Actual React supports much more advanced rendering and reconciliation mechanisms.
+- This is a basic custom renderer, not the actual React rendering algorithm.
+- `setAttribute()` does not correctly handle JavaScript event handler functions.
+- `innerHTML` can introduce security risks with untrusted content.
+- This implementation does not support nested component trees.
+- Actual React uses advanced rendering and reconciliation mechanisms.
 
 ---
 
-## 9. State Management in React
+## 9. State Management and useState
 
 ### What is State?
 
@@ -563,43 +519,46 @@ When state changes, React schedules a re-render to update the UI.
 
 ### useState Hook
 
-- `useState` is a React Hook used to add state to functional components.
-- It returns an array containing the current state value and a setter function.
-- The setter function is used to update the state.
+`useState` is a React Hook used to add state to functional components.
+
+It returns an array containing:
+
+- Current state value.
+- Setter function to update the state.
 
 **Syntax:**
 
 ```jsx
+import { useState } from 'react'
+
 const [counter, setCounter] = useState(5)
 ```
 
 - `counter` → Current state value.
-- `setCounter` → Function to update the state.
+- `setCounter` → State setter function.
 - `5` → Initial state value.
 
-### State Updates Using setState
+### Updating State
 
-We should never directly modify a React state variable.
+We should never directly modify React state.
 
-❌ Incorrect:
+**Incorrect:**
 
 ```javascript
 counter = counter + 1
 ```
 
-✅ Correct:
+**Correct:**
 
 ```javascript
 setCounter(counter + 1)
 ```
 
-Calling the setter schedules a state update and React re-renders the component when required.
+Calling the setter schedules a state update.
 
 ### Event Handling in React
 
-React uses event handlers to handle user interactions such as clicks.
-
-Example:
+React uses event handlers to handle user interactions.
 
 ```jsx
 <button onClick={addValue}>
@@ -607,26 +566,23 @@ Example:
 </button>
 ```
 
-- `onClick` is a React event handler.
-- `addValue` is the function executed when the button is clicked.
-- We pass the function reference without calling it.
-
-**Remember:**
+- `onClick` → React event handler.
+- `addValue` → Function executed when the button is clicked.
 
 ```jsx
-onClick={addValue}   // Correct
-onClick={addValue()} // Not suitable for normal click handling
+onClick={addValue}    // Correct
+onClick={addValue()}  // Calls the function during rendering
 ```
 
 ### Conditional State Updates
 
-We can apply conditions before updating state.
+Conditions can be applied before updating state.
 
 **Increment Counter:**
 
 ```javascript
 const addValue = () => {
-    if(counter < 20) {
+    if (counter < 20) {
         setCounter(counter + 1)
     }
 }
@@ -636,49 +592,45 @@ const addValue = () => {
 
 ```javascript
 const removeValue = () => {
-    if(counter > 0) {
+    if (counter > 0) {
         setCounter(counter - 1)
     }
 }
 ```
 
-This ensures:
-- Counter cannot exceed 20.
-- Counter cannot go below 0.
+This ensures the counter remains between 0 and 20 during normal button clicks.
 
 ### Functional State Updates
 
-When the next state depends on the previous state, functional updates are a safer approach, especially when multiple updates are queued.
+When the next state depends on the previous state, functional updates are a safer approach.
 
-Example:
-
-```jsx
+```javascript
 setCounter((prevCounter) => prevCounter + 1)
 ```
 
-Here, `prevCounter` represents the previous state value.
+Here, `prevCounter` represents the previous state value in the update queue.
 
 ---
 
 ## 10. State Updates and Re-rendering
 
-### State Updates Are Asynchronous (Scheduled)
+### State Updates Are Scheduled
 
-React state updates are scheduled, which means the state value does not update immediately after calling the setter function.
+React state updates are scheduled, which means the state variable does not immediately change inside the currently executing function.
 
-- `setCounter()` schedules a state update.
-- The current function continues using the previous state value.
-- React triggers a re-render with the updated state.
-- To observe updated state values, use `useEffect()` with the state variable as a dependency.
-
-**Example:**
+- The setter schedules a state update.
+- The current function continues using its existing state snapshot.
+- React re-renders the component with the updated state.
 
 ```jsx
+import { useState, useEffect } from 'react'
+
 const [counter, setCounter] = useState(5)
 
 const addValue = () => {
     setCounter(counter + 1)
-    console.log(counter) // Logs the previous value
+
+    console.log(counter) // Previous value
 }
 
 useEffect(() => {
@@ -686,97 +638,260 @@ useEffect(() => {
 }, [counter])
 ```
 
+`useEffect()` can be used to observe the updated state after React commits the render.
+
 ### Re-rendering in React
 
-Whenever a state update changes the state, React schedules a re-render of the component.
-
 During re-rendering:
-- The component function executes again.
-- React gets the updated state value.
-- The UI displays the updated value.
 
-**Key Takeaways:**
+1. The component function executes again.
+2. React provides the updated state value.
+3. React calculates the updated UI.
+4. Necessary DOM changes are applied.
+
+### Key Takeaways
 
 - `useState()` → Creates component state.
-- `setCounter()` → Updates state.
+- `setCounter()` → Schedules state updates.
 - `onClick` → Handles click events.
 - Conditional updates → Control the allowed state range.
-- Re-rendering → Updates the UI after state changes.
 - Functional updates → Calculate new state using previous state.
+- Re-rendering → Calculates the updated UI.
 
 ---
 
-## 11. Virtual DOM and React Reconciliation
+## 11. Virtual DOM and Reconciliation
 
-React uses the concept of the **Virtual DOM** to efficiently update the UI.
+### Virtual DOM
 
-- React maintains an in-memory representation of the UI.
-- When state or props change, React renders a new UI representation.
-- React compares the previous and new representations. This process is called **Reconciliation**.
-- It determines the necessary changes and applies them to the actual DOM.
+The Virtual DOM is an in-memory representation of the user interface.
 
-### Traditional Page Reload
-
-- The browser reloads the page and reconstructs the document.
-- The page may need to download resources and execute scripts again.
-
-### React Virtual DOM
-
-- React uses reconciliation to determine what needs to change.
-- It applies necessary updates to the actual DOM without requiring a full page reload.
-
-**Key Takeaway:** React uses reconciliation to efficiently update the UI by identifying changes between renders, rather than reloading the entire page.
-
-
-## React Fiber Architecture
-
-React Fiber is a reimplementation of React's core reconciliation algorithm, introduced in React 16 to improve rendering performance and UI responsiveness.
-
-### 1. Key Features of React Fiber
-
-- **Incremental Rendering:** Divides rendering work into smaller chunks instead of completing everything at once.
-- **Scheduling:** Determines when rendering work should be performed.
-- **Prioritization:** Assigns different priorities to different updates.
-- **Pause and Resume:** Allows React to pause and resume interruptible rendering work.
-- **Abort and Reuse:** Allows React to discard outdated work or reuse previously completed work when possible.
-
-Fiber helps improve responsiveness during animations, gestures, user interactions and complex UI updates.
-
-### 2. What is an Update?
-
-An update is a change in the data used to render a React application, usually caused by a change in state or props.
-
-An update can trigger a re-render of the component.
-
-### 3. Reconciliation
-
-Reconciliation is the algorithm React uses to compare the previous UI tree with the new UI tree and determine which parts need to be changed.
-
-- React generates an in-memory representation of the UI.
-- When an update occurs, React calculates a new UI representation.
-- React compares the previous and new trees.
+- React maintains a representation of the UI.
+- When state or props change, React can render a new UI representation.
+- React compares the previous and new representations.
 - Necessary changes are applied to the actual DOM.
 
-### 4. Diffing Algorithm
+This comparison process is known as **Reconciliation**.
+
+### Traditional Page Reload vs React
+
+**Traditional Page Reload:**
+
+- Reloads the entire page.
+- Reconstructs the document.
+- May download resources and execute scripts again.
+
+**React:**
+
+- Calculates the necessary UI changes.
+- Updates the actual DOM without requiring a full page reload.
+
+### Working Flow
+
+```text
+State / Props Update
+         |
+         v
+New UI Representation
+         |
+         v
+Reconciliation
+         |
+         v
+Necessary DOM Updates
+```
+
+> React uses reconciliation to determine which parts of the UI need to change.
+
+---
+
+## 12. React Fiber Architecture
+
+React Fiber is a reimplementation of React's core reconciliation architecture, introduced in React 16 to improve rendering performance and responsiveness.
+
+### Key Features of React Fiber
+
+- **Incremental Rendering:** Divides rendering work into smaller chunks.
+- **Scheduling:** Determines when rendering work should be performed.
+- **Prioritization:** Assigns priorities to different updates.
+- **Pause and Resume:** Allows interruptible rendering work to be paused and resumed.
+- **Abort and Reuse:** Discards outdated work or reuses completed work when possible.
+
+Fiber helps improve responsiveness during user interactions, animations and complex UI updates.
+
+### What is an Update?
+
+An update is a change in the data used to render a React application, usually caused by changes in state or props.
+
+An update can trigger a component re-render.
+
+### Reconciliation
+
+Reconciliation is the process React uses to compare the previous UI tree with the new UI tree and determine which parts need to change.
+
+### Diffing Algorithm
 
 Diffing is the process of identifying differences between the previous and new UI trees.
 
 React follows two important rules:
 
 - **Different element types:** React replaces the corresponding old subtree with a new one.
-- **Keys:** React uses keys to identify and track elements in a list efficiently. Keys should be stable, predictable and unique among siblings.
+- **Keys:** React uses keys to identify and track elements in a list.
 
-### 5. Declarative Approach
+Keys should be stable, predictable and unique among siblings.
+
+### Declarative Approach
 
 React follows a declarative programming approach.
 
 Developers describe what the UI should look like based on the current state, and React determines how to update the actual DOM.
 
-**Key Takeaway:** Virtual DOM represents the UI, reconciliation identifies the required changes, and React Fiber manages rendering work efficiently.
+### Key Takeaway
+
+- Virtual DOM → Represents the UI.
+- Reconciliation → Identifies required changes.
+- Fiber → Manages and schedules rendering work.
 
 **Reference:** [React Fiber Architecture — Andrew Clark](https://github.com/acdlite/react-fiber-architecture)
 
-
 ---
 
+## 13. Props in React
 
+### What are Props?
+
+Props (Properties) are used to pass data from a parent component to a child component.
+
+They make components dynamic and reusable.
+
+### Passing Props (Parent Component)
+
+**App.jsx**
+
+```jsx
+import Card from './components/card'
+
+function App() {
+
+    let myObj = {
+        username: "Virat Kohli",
+        age: 38
+    }
+
+    let myArr = ["Virat", "Rohit", "Dhoni", "Jadeja"]
+
+    return (
+        <Card
+            college="UIT"
+            someObj={myObj}
+            someArr={myArr}
+        />
+    )
+}
+
+export default App
+```
+
+- Strings are passed directly using quotes.
+- Objects, arrays and JavaScript expressions are passed using `{}`.
+
+### Receiving Props (Child Component)
+
+**card.jsx**
+
+```jsx
+function Card(props) {
+
+    console.log(props)
+
+    return (
+        <>
+            <h1>{props.college}</h1>
+            <p>{props.someObj.username}</p>
+            <p>{props.someArr[0]}</p>
+        </>
+    )
+}
+
+export default Card
+```
+
+React passes all props as a single object. Individual properties can be accessed using dot notation.
+
+**Output:**
+
+```text
+UIT
+Virat Kohli
+Virat
+```
+
+### Props Destructuring
+
+Destructuring allows us to access individual properties directly without repeatedly writing `props`.
+
+```jsx
+function Card({ college, someObj, someArr }) {
+
+    return (
+        <>
+            <h1>{college}</h1>
+            <p>{someObj.username}</p>
+            <p>{someArr[0]}</p>
+        </>
+    )
+}
+```
+
+### Default Values in Props
+
+Default values are used when props are missing or undefined.
+
+```jsx
+function Card({
+    college = "Default College",
+    someObj = {},
+    someArr = []
+}) {
+    return <h1>{college}</h1>
+}
+```
+
+### Incorrect vs Correct Syntax
+
+**Incorrect:**
+
+```javascript
+function Card(college, someObj, someArr)
+```
+
+**Correct:**
+
+```javascript
+function Card({ college, someObj, someArr })
+```
+
+React passes props as a single object, not as separate arguments. Curly braces are required to destructure the props object.
+
+### Flow of Props
+
+```text
+App.jsx (Parent Component)
+            |
+            v
+  college, someObj, someArr
+            |
+            v
+card.jsx (Child Component)
+```
+
+### Key Points
+
+- Props are read-only and should not be modified.
+- Props follow one-way data flow (Parent → Child).
+- Props support strings, numbers, objects, arrays and functions.
+- Props make components reusable with different data.
+- React passes props as a single object.
+- Destructuring makes accessing props easier.
+
+---
